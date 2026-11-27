@@ -5,7 +5,7 @@ export default function NavLinks({ variant = "desktop", onClick }) {
   const mainLinks = [
     { href: "/mission", label: "Наша місія" },
     { href: "/about", label: "Про нас" },
-    { href: "/support", label: "Підтримати" },
+    // { href: "/support", label: "Підтримати" },
   ];
 
   // База: спокійний кегль, акуратні ховери, видимий focus (a11y)
