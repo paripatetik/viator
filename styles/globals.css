@@ -294,7 +294,8 @@ html {
   background: linear-gradient(90deg, transparent, rgba(30, 42, 50, 0.42), transparent);
 }
 
-.viator-evening-page h2.viator-related-heading::after {
+.viator-evening-page h2.viator-related-heading::after,
+.viator-evening-page h2.viator-mission-heading::after {
   margin-left: 0;
   margin-right: 0;
   background: linear-gradient(90deg, rgba(30, 42, 50, 0.42), transparent);

@@ -1,10 +1,8 @@
 import Image from "next/image";
-import { playfair } from "@/lib/fonts";
-import { cn, layoutStyles } from "@/lib/styles";
+import { garamond, playfair } from "@/lib/fonts";
 import SECTIONS from "@/components/mission page/missionSections";
 import MissionHero from "@/components/mission page/MissionHero";
 import MissionSection from "@/components/mission page/MissionSection";
-import SectionHeading from "@/components/ui/SectionHeading";
 import { pageMetadata } from "@/lib/seo";
 
 const LOTTIES = {
@@ -27,7 +25,7 @@ export default function MissionPage() {
   const lastSection = SECTIONS[SECTIONS.length - 1];
 
   return (
-    <main className="min-h-screen text-justify">
+    <main className="min-h-screen">
       <section id="mission-hero" className="relative">
         <MissionHero />
       </section>
@@ -48,18 +46,18 @@ export default function MissionPage() {
       {lastSection && (
         <section
           id={lastSection.id}
-          className="py-10 md:py-16 text-justify"
+          className="px-6 py-12 lg:px-10 lg:py-20"
         >
-          <div className={cn(layoutStyles.proseWide, "text-justify")}>
-            <SectionHeading font="garamond" className="mb-6">
+          <div className={`${garamond.className} mx-auto max-w-[52ch] text-left text-[20px] lg:text-[22px]`}>
+            <h2 className={`${playfair.className} viator-mission-heading mb-7 text-3xl font-bold leading-tight text-viator-ink lg:text-4xl`}>
               {lastSection.title}
-            </SectionHeading>
+            </h2>
 
             <div
-              className={`${playfair.className} space-y-4 md:space-y-5 text-lg md:text-xl leading-relaxed text-justify`}
+              className="space-y-5 leading-[1.65] text-[#1E2A32]"
             >
               {lastSection.paras.map((p, i) => (
-                <p key={i}>{p}</p>
+                <p key={i} className={i === lastSection.paras.length - 1 ? "pt-3 lg:pt-4" : undefined}>{p}</p>
               ))}
             </div>
 

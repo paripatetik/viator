@@ -1,12 +1,11 @@
 // components/mission page/MissionSection.js
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { inter, playfair } from "@/lib/fonts";
+import { garamond, playfair } from "@/lib/fonts";
 import usePageReady from "@/lib/hooks/usePageReady";
 import { layoutStyles } from "@/lib/styles";
-import SectionHeading from "@/components/ui/SectionHeading";
 
 /* ------------------- SHARED SEQUENTIAL LOADING ------------------- */
 // single lottie-web import for the whole page
@@ -214,82 +213,55 @@ export default function MissionSection({
   };
 
   return (
-     <section
-  id={id}
-  ref={sectionRef}
-  className={`pt-8 lg:pt-10 pb-4 lg:pb-5 ${inter.className}`}
->
-  <div className={layoutStyles.page}>
-    <div className="max-w-5xl mx-auto">
-      {title && (
-        <SectionHeading font="garamond" className="mb-6">
-          {title}
-        </SectionHeading>
-      )}
-
-      <div
-        className={`
-          flex flex-col lg:flex-row
-          lg:items-start lg:justify-between
-          
-          ${flip ? "lg:flex-row-reverse" : ""}
-        `}
-      >
-        {/* Анімація */}
-        <div
-          ref={animPaneRef}
-          className="w-full lg:basis-[42%] flex justify-center"
-        >
+    <section
+      id={id}
+      ref={sectionRef}
+      className="py-10 lg:py-16"
+    >
+      <div className={layoutStyles.page}>
+        <div className={`mx-auto flex max-w-6xl flex-col gap-8 lg:items-start lg:gap-16 ${flip ? "lg:flex-row-reverse" : "lg:flex-row"}`}>
           <div
-            className="w-full max-w-[380px] lg:max-w-[420px] mx-auto"
-            style={{ aspectRatio: "4 / 3" }}
+            ref={animPaneRef}
+            className="flex w-full justify-center lg:sticky lg:top-[calc(var(--header-h,4rem)+1.5rem)] lg:mt-12 lg:w-[38%] lg:shrink-0"
           >
-            <LottieLoop
-              src={lottieSrc}
-              play={playAnim}
-              speed={lottieSpeed}
-              shouldLoad={shouldLoadAnim}
-            />
+            <div className="aspect-[4/3] w-full max-w-[380px] lg:max-w-[420px]">
+              <LottieLoop
+                src={lottieSrc}
+                play={playAnim}
+                speed={lottieSpeed}
+                shouldLoad={shouldLoadAnim}
+              />
+            </div>
+          </div>
+
+          <div className={`${garamond.className} mx-auto w-full max-w-[52ch] text-left text-[20px] lg:text-[22px] lg:min-w-0 lg:flex-1`}>
+            {title && (
+              <h2 className={`${playfair.className} viator-mission-heading mb-7 text-3xl font-bold leading-tight text-viator-ink lg:text-4xl`}>
+                {title}
+              </h2>
+            )}
+            <motion.div
+              variants={list}
+              initial="hidden"
+              animate={animationReady && revealed ? "shown" : "hidden"}
+              className="space-y-5 text-[20px] leading-[1.65] text-[#1E2A32] lg:text-[22px]"
+            >
+              {paras.map((paragraph, index) => (
+                <motion.p
+                  key={index}
+                  variants={item}
+                  className={index === paras.length - 1 ? "pt-3 lg:pt-4" : undefined}
+                >
+                  {paragraph}
+                </motion.p>
+              ))}
+            </motion.div>
           </div>
         </div>
-
-        {/* Текст */}
-        <div className="w-full lg:basis-[58%]">
-          <motion.div
-            variants={list}
-            initial="hidden"
-            animate={animationReady && revealed ? "shown" : "hidden"}
-            className={`${playfair.className} space-y-4 lg:space-y-5 text-lg lg:text-xl leading-relaxed`}
-          >
-            {paras.map((p, i) => (
-              <motion.p
-                key={i}
-                variants={item}
-                className={
-                  i === 0
-                    ? [
-                        "first-letter:float-left first-letter:mr-3",
-                        "first-letter:text-6xl lg:first-letter:text-7xl",
-                        "first-letter:leading-[0.8] lg:first-letter:leading-[0.8]",
-                        "first-letter:font-extrabold first-letter:tracking-tight",
-                        "first-letter:text-slate-800",
-                      ].join(" ")
-                    : ""
-                }
-              >
-                {p}
-              </motion.p>
-            ))}
-          </motion.div>
-        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-
-
+    </section>
   );
 }
+
 
 export { LottieLoop };

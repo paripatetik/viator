@@ -24,7 +24,7 @@ export default function SocialLinks({ variant = "footer" }) {
       <a href="https://t.me/yourchannel" aria-label="Telegram" className={base}>
         <FaTelegram className={`${size} ${iconBase} hover:text-[#229ED9]`} />
       </a>
-      <a href="https://instagram.com" aria-label="Instagram" className={base}>
+      <a href="https://www.instagram.com/viator_beta/" aria-label="Instagram" className={base}>
         <FaInstagram className={`${size} ${iconBase} hover:text-[#E1306C]`} />
       </a>
   {/*  <a href="https://youtube.com" aria-label="YouTube" className={base}>
